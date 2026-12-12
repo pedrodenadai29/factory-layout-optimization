@@ -1,5 +1,7 @@
 # Otimizador de Layout Fabril
 
+**Visibilidade:** pública · **Branch principal:** `main` · **Categoria:** protótipo Python de otimização de layout
+
 Protótipo em Python que utiliza **Simulated Annealing** para testar posições de máquinas em uma área fabril e comparar o tempo estimado do fluxo antes e depois da otimização.
 
 ## Modelo atual
