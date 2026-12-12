@@ -1,119 +1,61 @@
-# 🏭 Otimizador de Layout Fabril com Simulated Annealing
+# Otimizador de Layout Fabril
 
-Este projeto em Python realiza a otimização do posicionamento de máquinas dentro de um ambiente fabril, com o objetivo de **minimizar o tempo total de produção**. A solução considera **tempo de processamento** e **tempo de deslocamento** entre máquinas, além de restrições físicas do layout e distância mínima entre os equipamentos. A visualização gráfica do antes e depois permite fácil comparação dos resultados.
+Protótipo em Python que utiliza **Simulated Annealing** para testar posições de máquinas em uma área fabril e comparar o tempo estimado do fluxo antes e depois da otimização.
 
----
+## Modelo atual
 
-## ⚙️ Como Funciona?
+A implementação versionada utiliza parâmetros definidos diretamente no início de `layout-inteligente.py`:
 
-1. 📀 **Definição Inicial do Layout**
+- Área fabril de referência: 50 m × 30 m.
+- Quatro máquinas de exemplo, com posição e dimensões pré-configuradas.
+- Distância mínima parametrizada: 2 m.
+- Tempo fixo de processamento: 5 minutos por máquina.
+- Tempo de deslocamento: 1 minuto por metro.
 
-   - O usuário define:
-     
-     - Dimensões da fábrica (largura x comprimento)
-       
-     - Posições e tamanhos das máquinas
-       
-     - Tempo de processamento por máquina
-       
-     - Tempo de deslocamento por metro
-       
-   - O layout inicial é visualizado com setas indicando os fluxos e distâncias.
+O script calcula a distância euclidiana entre os pontos de saída das máquinas na ordem em que estão declaradas, soma os tempos fixos de processamento e aplica penalidades para sobreposição/proximidade e posições fora dos limites da fábrica.
 
-2. 🧊 **Algoritmo de Otimização**
+**Atenção:** os valores são exemplos editáveis no código. A versão atual não possui formulário de entrada nem importa um layout de CAD/Excel; para testar outro cenário, altere as dimensões, as máquinas e os parâmetros operacionais no próprio script.
 
-   - É utilizado o algoritmo **Simulated Annealing**, que busca o melhor posicionamento possível das máquinas, respeitando:
-     
-     - Limites físicos da fábrica
-       
-     - Restrições de sobreposição entre máquinas
-       
-     - Distância mínima entre máquinas
-       
-   - A função objetivo considera o tempo total do processo: soma do tempo de processamento + tempo de deslocamento entre máquinas.
+## Método de otimização
 
-3. 📊 **Visualização Gráfica**
+O programa utiliza `scipy.optimize.dual_annealing`, uma implementação de recozimento simulado. A função de custo combina a distância do fluxo sequencial com penalidades geométricas.
 
-   - Dois gráficos são gerados:
-     
-     - Layout inicial, com tempo total antes da otimização
-       
-     - Layout otimizado, com novo tempo total
-       
-   - Os tempos são exibidos no canto superior esquerdo do gráfico.
+O método é heurístico: pode encontrar configurações melhores para o cenário informado, mas não comprova um ótimo global. A qualidade do resultado depende dos dados, da função de custo, das restrições modeladas e dos parâmetros de execução.
 
----
+## Execução
 
-## 🚀 Passo a Passo para Execução
+Requisitos:
 
-1. **Tenha o Python instalado**
-   
-   Recomendado: Python 3.8+
+- Python 3.8 ou superior.
+- NumPy, Matplotlib e SciPy.
 
-3. **Instale as bibliotecas necessárias:**
+Instale as dependências:
 
-   ```bash
-   pip install numpy matplotlib scipy
-   ```
+~~~bash
+pip install numpy matplotlib scipy
+~~~
 
-4. **Execute o programa**:
+Execute na pasta do projeto:
 
-   No terminal (ou prompt de comando), navegue até a área de trabalho onde o arquivo `.py` (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/layout-inteligente-fabrica/blob/main/layout-inteligente.py)) deve estar localizado e execute o comando abaixo:
-   
-   Após a execução do script, os arquivos de saída serão gerados na mesma pasta onde o programa foi executado.
-   
-   ```bash
-   python layout-inteligente.py
-   ```
-   
-   Após a execução, serão exibidos e salvos os gráficos com os tempos comparativos.
-   
-   Layout inicial (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/layout-inteligente-fabrica/blob/main/layout-inicial.png))
-   
-   Layout otimizado (👉 [Clique aqui para visualizar o arquivo](https://github.com/azedokilmi/layout-inteligente-fabrica/blob/main/layout-otimizado.png))
+~~~bash
+python layout-inteligente.py
+~~~
 
-   ![Prévia do Programa em Execução](https://github.com/azedokilmi/layout-inteligente-fabrica/blob/main/preview-layouts.png)
----
+O programa imprime os tempos estimados antes e depois e exibe os dois gráficos. As imagens são salvas no diretório de trabalho como `layout-inicial.png` e `layout-otimizado.png`.
 
-## 🧠 Sobre o Algoritmo Simulated Annealing
+## Arquivos de referência
 
-O **Simulated Annealing** (ou "Recozimento Simulado") é um algoritmo inspirado no processo físico de recozimento térmico. Ele busca soluções otimizadas ao longo do tempo permitindo, ocasionalmente, aceitar piores soluções para escapar de mínimos locais, aumentando a chance de encontrar uma **solução globalmente ótima**.
+- [Script principal](layout-inteligente.py)
+- [Layout inicial de exemplo](layout-inicial.png)
+- [Layout otimizado de exemplo](layout-otimizado.png)
 
-Etapas principais:
+![Comparação dos layouts](previa-layouts.png)
 
-- Começa com uma solução aleatória.
-  
-- Realiza pequenas alterações nela.
-  
-- Se a nova solução for melhor, é aceita.
-  
-- Se for pior, pode ser aceita com uma certa probabilidade, que diminui com o tempo (temperatura vai “esfriando”).
+## Limitações do cenário atual
 
----
+- O fluxo é considerado na ordem fixa das máquinas declaradas no código; não existe matriz de fluxo entre todos os pares de máquinas.
+- O tempo de processamento é igual para todas as máquinas no modelo atual.
+- As restrições geométricas são tratadas por penalidades na função de custo; o resultado deve ser inspecionado visualmente.
+- Não são modelados, nesta versão, demanda por produto, rotas alternativas, corredores, áreas de segurança, restrições de utilidades ou movimentação de empilhadeiras.
 
-## 📂 O que é Gerado
-
-- Gráfico do layout inicial com o tempo total antes da otimização.
-  
-- Gráfico do layout otimizado com o novo tempo total.
-  
-- Impressão no terminal dos tempos e do progresso da otimização.
-
----
-
-## 💡 Ideias Futuras
-
-- Exportar os resultados em PDF.
-  
-- Interface gráfica para entrada de dados.
-  
-- Inclusão de restrições específicas (setores obrigatórios, agrupamentos, etc.).
-  
-- Otimização considerando rotas de empilhadeiras e áreas de segurança.
-
----
-
-## ✍️ Autor
-
-Feito com dedicação por Pedro Cicilini de Nadai 💪\
-GitHub: [@azedokilmi](https://github.com/azedokilmi)
+Use os resultados como apoio à análise preliminar. A validação de um layout industrial exige dados reais de fluxo, restrições físicas e avaliação de segurança.
