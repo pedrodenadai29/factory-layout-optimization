@@ -14,7 +14,7 @@ A implementação versionada utiliza parâmetros definidos diretamente no iníci
 - Tempo fixo de processamento: 5 minutos por máquina.
 - Tempo de deslocamento: 1 minuto por metro.
 
-O script calcula a distância euclidiana entre os pontos de saída das máquinas na ordem em que estão declaradas, soma os tempos fixos de processamento e aplica penalidades para sobreposição/proximidade e posições fora dos limites da fábrica.
+O script calcula a distância euclidiana da saída de uma máquina até a entrada da máquina seguinte na ordem em que estão declaradas, soma os tempos fixos de processamento e aplica penalidades para sobreposição/proximidade e posições fora dos limites da fábrica.
 
 **Atenção:** os valores são exemplos editáveis no código. A versão atual não possui formulário de entrada nem importa um layout de CAD/Excel; para testar outro cenário, altere as dimensões, as máquinas e os parâmetros operacionais no próprio script.
 
@@ -34,7 +34,7 @@ Requisitos:
 Instale as dependências:
 
 ~~~bash
-pip install numpy matplotlib scipy
+python -m pip install -r requirements.txt
 ~~~
 
 Execute na pasta do projeto:
@@ -52,6 +52,8 @@ O programa imprime os tempos estimados antes e depois e exibe os dois gráficos.
 - [Layout otimizado de exemplo](layout-otimizado.png)
 
 ![Comparação dos layouts](previa-layouts.png)
+
+As imagens versionadas ilustram a versão anterior do modelo. Gere novamente os layouts para visualizar resultados calculados com a distância saída–entrada.
 
 ## Limitações do cenário atual
 
