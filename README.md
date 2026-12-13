@@ -53,9 +53,9 @@ O programa imprime os tempos estimados antes e depois e exibe os dois gráficos.
 - [Layout inicial de exemplo](layout-inicial.png)
 - [Layout otimizado de exemplo](layout-otimizado.png)
 
-![Comparação dos layouts](previa-layouts.png)
+![Comparação dos layouts gerada pelo modelo atual](docs/demo-preview.jpg)
 
-As imagens versionadas ilustram a versão anterior do modelo. Gere novamente os layouts para visualizar resultados calculados com a distância saída–entrada.
+Comparação de layouts gerada pelo modelo atual; cenário ilustrativo com quatro máquinas e parâmetros de exemplo. Os resultados variam com a execução da heurística. Os arquivos gráficos anteriores permanecem como referência histórica.
 
 ## Limitações do cenário atual
 
