@@ -2,7 +2,7 @@
 
 **Demonstração:** Protótipo Python de otimização de layout; gráficos gerados localmente.
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/layout-inteligente-fabrica/actions)
+**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/factory-layout-optimization/actions)
 
 Protótipo em Python que utiliza **Simulated Annealing** para testar posições de máquinas em uma área fabril e comparar o tempo estimado do fluxo antes e depois da otimização.
 
