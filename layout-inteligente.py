@@ -36,15 +36,15 @@ def plot_layout(machines, factory_length, factory_width, title="Factory Layout",
             end_x = x
             end_y = y + h/2
 
-            distance = np.sqrt((end_x - start_x)**2 + (end_y - start_y)**2)
+            distance = flow_distance(previous_position, (x, y, w, h))
 
             ax.annotate('', xy=(end_x, end_y), xytext=(start_x, start_y),
                         arrowprops=dict(facecolor='red', edgecolor='red', arrowstyle="->", lw=2))
 
             mid_x = (start_x + end_x) / 2
             mid_y = (start_y + end_y) / 2
-            offset_x = (end_y - start_y) / distance * 0.5
-            offset_y = (start_x - end_x) / distance * 0.5
+            offset_x = (end_y - start_y) / distance * 0.5 if distance > 0 else 0
+            offset_y = (start_x - end_x) / distance * 0.5 if distance > 0 else 0
             ax.text(mid_x + offset_x, mid_y + offset_y, f'{distance:.1f} m', fontsize=8, color='red', ha='center', va='center')
 
         previous_position = (x, y, w, h)
@@ -73,21 +73,20 @@ def plot_layout(machines, factory_length, factory_width, title="Factory Layout",
     plt.show()
 
 # Calcula a distância total entre máquinas
+def flow_distance(origin, destination):
+    """Distância entre a saída da origem e a entrada do destino, como no desenho."""
+    x1, y1, w1, h1 = origin
+    x2, y2, _, h2 = destination
+    return np.hypot(x2 - (x1 + w1), y2 + h2 / 2 - (y1 + h1 / 2))
+
+
 def total_distance(machines):
-    positions = []
-    for machine in machines:
-        x, y, w, h = machines[machine]
-        positions.append((x + w, y + h / 2))
-    return sum(np.sqrt((positions[i+1][0] - positions[i][0])**2 + (positions[i+1][1] - positions[i][1])**2)
-               for i in range(len(positions) - 1))
+    positions = list(machines.values())
+    return sum(flow_distance(origin, destination) for origin, destination in zip(positions, positions[1:]))
 
 # Calcula o tempo total
 def calculate_total_time(machines):
-    positions = [(x + w, y + h / 2) for x, y, w, h in machines.values()]
-    total_time = process_time_per_machine * len(machines)
-    total_time += sum(np.sqrt((positions[i+1][0] - positions[i][0])**2 + (positions[i+1][1] - positions[i][1])**2)
-                      * time_per_meter for i in range(len(positions) - 1))
-    return total_time
+    return process_time_per_machine * len(machines) + total_distance(machines) * time_per_meter
 
 # Função de custo para o otimizador
 def cost_function(updated_positions):
@@ -99,8 +98,8 @@ def cost_function(updated_positions):
         x1, y1, w1, h1 = machine_list[i]
         for j in range(i+1, len(machine_list)):
             x2, y2, w2, h2 = machine_list[j]
-            dist_x = abs(x1 - x2)
-            dist_y = abs(y1 - y2)
+            dist_x = abs((x1 + w1 / 2) - (x2 + w2 / 2))
+            dist_y = abs((y1 + h1 / 2) - (y2 + h2 / 2))
             overlap_x = (w1 + w2) / 2 + minimum_distance
             overlap_y = (h1 + h2) / 2 + minimum_distance
             if dist_x < overlap_x and dist_y < overlap_y:
