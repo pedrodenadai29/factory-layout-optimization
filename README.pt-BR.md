@@ -6,6 +6,14 @@
 
 Protótipo em Python que utiliza **Simulated Annealing** para testar posições de máquinas em uma área fabril e comparar o tempo estimado do fluxo antes e depois da otimização.
 
+## Vale a pena aproximar duas máquinas?
+
+1. Defina as dimensões da fábrica, as máquinas e a sequência de processamento no script. O cálculo soma os deslocamentos entre operações consecutivas.
+2. Execute a busca e compare os dois desenhos. O algoritmo testa novas posições, penaliza conflitos geométricos e pode aceitar temporariamente uma piora para explorar outras configurações.
+3. Como os tempos de processamento são fixos, a diferença de tempo vem do percurso. Confira corredores e obstáculos reais antes de propor uma mudança física.
+
+**Para explorar o código** · [layout-inteligente.py](layout-inteligente.py)
+
 ## Modelo atual
 
 A implementação versionada utiliza parâmetros definidos diretamente no início de `layout-inteligente.py`:
