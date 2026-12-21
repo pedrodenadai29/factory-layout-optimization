@@ -1,16 +1,40 @@
 # Otimizador de Layout Fabril
 
+![Python](https://img.shields.io/badge/Python-16324F?style=flat-square) ![SciPy](https://img.shields.io/badge/SciPy-096B66?style=flat-square) ![Matplotlib](https://img.shields.io/badge/Matplotlib-365B89?style=flat-square)
+
 **Demonstração:** Protótipo Python de otimização de layout; gráficos gerados localmente.
 
-**Validações:** [GitHub Actions](https://github.com/pedrodenadai29/factory-layout-optimization/actions)
+[English](README.md) · [GitHub Actions](https://github.com/pedrodenadai29/factory-layout-optimization/actions)
 
 Protótipo em Python que utiliza **Simulated Annealing** para testar posições de máquinas em uma área fabril e comparar o tempo estimado do fluxo antes e depois da otimização.
+
+## Exemplo ilustrativo
+
+A distância mais curta entre duas máquinas pode aumentar o percurso da linha inteira. Compare a sequência completa mantendo o mesmo tempo de processo.
+
+| Situação | Como interpretar |
+| --- | --- |
+| Percurso de 32 m | Quatro operações de 5 min mais 32 min de transporte totalizam 52 min. |
+| Percurso de 24 m | O total cai para 44 min. Os 8 min de diferença vêm do transporte. |
 
 ## Vale a pena aproximar duas máquinas?
 
 1. Defina as dimensões da fábrica, as máquinas e a sequência de processamento no script. O cálculo soma os deslocamentos entre operações consecutivas.
 2. Execute a busca e compare os dois desenhos. O algoritmo testa novas posições, penaliza conflitos geométricos e pode aceitar temporariamente uma piora para explorar outras configurações.
 3. Como os tempos de processamento são fixos, a diferença de tempo vem do percurso. Confira corredores e obstáculos reais antes de propor uma mudança física.
+
+## Fluxo de trabalho
+
+```mermaid
+flowchart TD
+    A["Posições"] --> B["Distância"]
+    A --> C["Penalidades"]
+    B --> D["Custo"]
+    C --> D
+    D --> E["Busca"]
+    E --> A
+    E --> F["Comparação"]
+```
 
 **Para explorar o código** · [layout-inteligente.py](layout-inteligente.py)
 
