@@ -1,16 +1,40 @@
 # Intelligent Factory Layout
 
+![Python](https://img.shields.io/badge/Python-16324F?style=flat-square) ![SciPy](https://img.shields.io/badge/SciPy-096B66?style=flat-square) ![Matplotlib](https://img.shields.io/badge/Matplotlib-365B89?style=flat-square)
+
 [Português (Brasil)](README.pt-BR.md) · [Automated checks](https://github.com/pedrodenadai29/factory-layout-optimization/actions) · [Visual portfolio](https://github.com/pedrodenadai29/pedrodenadai29/blob/main/docs/portfolio-previews.md)
 
 ## Overview
 
 Python prototype that uses simulated annealing to explore machine layouts and compare estimated sequential material-flow times before and after optimization.
 
+## Worked example
+
+Shortening one machine pair can increase travel elsewhere. Compare the complete route with processing time held constant.
+
+| Scenario | How to read it |
+| --- | --- |
+| 32 m route | Four 5-minute operations plus 32 minutes of travel take 52 minutes. |
+| 24 m route | The total falls to 44 minutes. Travel accounts for all eight minutes saved. |
+
 ## Would moving two machines closer save time?
 
 1. Define the plant dimensions, machines and processing sequence in the script. Travel is measured between consecutive operations.
 2. Run the search and compare the layouts. The algorithm penalizes geometric conflicts and can temporarily accept a worse arrangement to explore other placements.
 3. Processing times stay fixed, so the time difference comes from travel. Check actual aisles and obstacles before proposing a physical move.
+
+## Workflow
+
+```mermaid
+flowchart TD
+    A["Positions"] --> B["Distance"]
+    A --> C["Penalties"]
+    B --> D["Cost"]
+    C --> D
+    D --> E["Search"]
+    E --> A
+    E --> F["Comparison"]
+```
 
 **Explore the code** · [layout-inteligente.py](layout-inteligente.py)
 
@@ -48,5 +72,3 @@ This is a heuristic, not a proven global optimum. The example uses 5 minutes of 
 ## Project documentation
 
 [Main script](layout-inteligente.py) · [Initial example](layout-inicial.png) · [Optimized example](layout-otimizado.png) · [Security](SECURITY.md)
-
-For configuration details and limitations in Portuguese, see [README.pt-BR.md](README.pt-BR.md).
