@@ -6,6 +6,14 @@
 
 Python prototype that uses simulated annealing to explore machine layouts and compare estimated sequential material-flow times before and after optimization.
 
+## Would moving two machines closer save time?
+
+1. Define the plant dimensions, machines and processing sequence in the script. Travel is measured between consecutive operations.
+2. Run the search and compare the layouts. The algorithm penalizes geometric conflicts and can temporarily accept a worse arrangement to explore other placements.
+3. Processing times stay fixed, so the time difference comes from travel. Check actual aisles and obstacles before proposing a physical move.
+
+**Explore the code** · [layout-inteligente.py](layout-inteligente.py)
+
 ## Features
 
 - Reference plant area of 50 × 30 m and four illustrative machines; configured minimum distance of 2 m.
@@ -41,4 +49,4 @@ This is a heuristic, not a proven global optimum. The example uses 5 minutes of 
 
 [Main script](layout-inteligente.py) · [Initial example](layout-inicial.png) · [Optimized example](layout-otimizado.png) · [Security](SECURITY.md)
 
-The original Portuguese documentation is preserved in [README.pt-BR.md](README.pt-BR.md), including additional configuration details and limitations.
+For configuration details and limitations in Portuguese, see [README.pt-BR.md](README.pt-BR.md).
